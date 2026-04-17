@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🍽️ Onde Vamos Comer?</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-heart">♥</span>
+        <span class="logo-text">onde vamos?</span>
+      </div>
+      <nav class="main-nav">
+        <button class="nav-btn active" data-section="escolher">✨ Escolher</button>
+        <button class="nav-btn" data-section="restaurantes">🍴 Restaurantes</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- SECÇÃO: ESCOLHER -->
+  <section id="section-escolher" class="section active">
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+      </div>
+      <div class="hero-content">
+        <p class="hero-eyebrow">para casais com fome 🥰</p>
+        <h1 class="hero-title">Onde vamos <em>jantar</em><br>esta noite?</h1>
+        <p class="hero-sub">Só nós os dois e uma boa refeição</p>
+      </div>
+    </div>
+
+    <!-- WIZARD DE ESCOLHA -->
+    <div class="wizard-container">
+      <div class="wizard-card" id="wizard">
+
+        <!-- Passo 1: Data -->
+        <div class="step active" data-step="1">
+          <div class="step-header">
+            <span class="step-num">1 / 4</span>
+            <h2 class="step-title">Quando é? 📅</h2>
+            <p class="step-desc">Escolhe o dia em que querem sair.</p>
+          </div>
+          <div class="date-options">
+            <label class="date-option">
+              <input type="radio" name="date-type" value="specific" checked />
+              <span class="date-opt-card">
+                <span class="opt-icon">📆</span>
+                <span class="opt-label">Dia específico</span>
+              </span>
+            </label>
+            <label class="date-option">
+              <input type="radio" name="date-type" value="weekend" />
+              <span class="date-opt-card">
+                <span class="opt-icon">🌅</span>
+                <span class="opt-label">Fim de semana</span>
+              </span>
+            </label>
+          </div>
+          <div class="date-specific-input" id="date-specific-input">
+            <input type="date" id="chosen-date" class="date-input" />
+          </div>
+          <div class="date-weekend-info hidden" id="date-weekend-info">
+            <span class="weekend-badge">🎉 Modo fim de semana ativado!</span>
+          </div>
+          <div class="step-actions">
+            <button class="btn-next" onclick="goToStep(2)">Próximo →</button>
+          </div>
+        </div>
+
+        <!-- Passo 2: Tipo de comida -->
+        <div class="step" data-step="2">
+          <div class="step-header">
+            <span class="step-num">2 / 4</span>
+            <h2 class="step-title">O que apetece? 🤤</h2>
+            <p class="step-desc">Escolha manual ou deixa o acaso decidir!</p>
+          </div>
+          <div class="food-grid" id="food-grid">
+            <!-- gerado por JS -->
+          </div>
+          <div class="random-hint">
+            <button class="btn-random-food" onclick="randomFood()">🎲 Surpreende-me!</button>
+          </div>
+          <div class="step-actions">
+            <button class="btn-back" onclick="goToStep(1)">← Voltar</button>
+            <button class="btn-next" onclick="goToStep(3)">Próximo →</button>
+          </div>
+        </div>
+
+        <!-- Passo 3: Localização -->
+        <div class="step" data-step="3">
+          <div class="step-header">
+            <span class="step-num">3 / 4</span>
+            <h2 class="step-title">Onde? 📍</h2>
+            <p class="step-desc">Seleciona a zona ou deixa-nos escolher.</p>
+          </div>
+          <div class="location-list" id="location-list">
+            <!-- gerado por JS -->
+          </div>
+          <div class="random-hint">
+            <button class="btn-random-food" onclick="randomLocation()">🎲 Qualquer zona!</button>
+          </div>
+          <div class="step-actions">
+            <button class="btn-back" onclick="goToStep(2)">← Voltar</button>
+            <button class="btn-next" onclick="goToStep(4)">Próximo →</button>
+          </div>
+        </div>
+
+        <!-- Passo 4: Resultado -->
+        <div class="step" data-step="4">
+          <div class="step-header">
+            <span class="step-num">4 / 4</span>
+            <h2 class="step-title">O veredicto! 🎉</h2>
+            <p class="step-desc">É isto! Confirma ou deixa sortear.</p>
+          </div>
+          <div id="result-area">
+            <!-- gerado por JS -->
+          </div>
+          <div class="step-actions result-actions">
+            <button class="btn-back" onclick="goToStep(3)">← Voltar</button>
+            <button class="btn-surprise" onclick="fullRandom()">🎲 Tudo aleatório!</button>
+            <button class="btn-confirm" id="btn-confirm" onclick="confirmChoice()">❤️ É este!</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- MODAL CONFIRMAÇÃO -->
+    <div class="modal-overlay hidden" id="confirm-modal">
+      <div class="modal-card">
+        <div class="modal-confetti" id="modal-confetti"></div>
+        <div class="modal-emoji">🥂</div>
+        <h2 class="modal-title">Boa escolha!</h2>
+        <div id="modal-content"></div>
+        <div class="modal-phrases" id="modal-phrase"></div>
+        <div class="modal-actions">
+          <button class="btn-modal-email" id="btn-email" onclick="openEmailShare()">📧 Partilhar por email</button>
+          <button class="btn-modal-close" onclick="closeModal()">✨ Vamos lá!</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL EMAIL -->
+    <div class="modal-overlay hidden" id="email-modal">
+      <div class="modal-card email-card">
+        <h2 class="modal-title">📧 Enviar por email</h2>
+        <p class="modal-subtitle">Partilha o plano com a tua pessoa favorita!</p>
+        <div class="email-form">
+          <div class="form-group">
+            <label>O teu email</label>
+            <input type="email" id="email-from" placeholder="o.teu@email.com" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label>Email dela/dele ❤️</label>
+            <input type="email" id="email-to" placeholder="dela@email.com" class="form-input" />
+          </div>
+          <p class="email-note">💡 Para ativar o envio real, configura o <a href="https://www.emailjs.com/" target="_blank">EmailJS</a> no ficheiro <code>js/email.js</code>.</p>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-modal-close" onclick="closeEmailModal()">Fechar</button>
+          <button class="btn-confirm" onclick="sendEmail()">Enviar! 💌</button>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- SECÇÃO: RESTAURANTES -->
+  <section id="section-restaurantes" class="section hidden">
+
+    <div class="restaurants-header">
+      <h2 class="restaurants-title">Os nossos restaurantes 🍴</h2>
+      <button class="btn-add" onclick="openAddModal()">+ Adicionar</button>
+    </div>
+
+    <!-- FILTROS -->
+    <div class="filters-bar">
+      <div class="filter-group">
+        <label>Categoria</label>
+        <select id="filter-category" class="filter-select" onchange="renderRestaurants()">
+          <option value="">Todas</option>
+          <option value="fomos">Já fomos</option>
+          <option value="queremos">Queremos ir</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Tipo</label>
+        <select id="filter-type" class="filter-select" onchange="renderRestaurants()">
+          <option value="">Todos</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Localização</label>
+        <select id="filter-location" class="filter-select" onchange="renderRestaurants()">
+          <option value="">Todas</option>
+        </select>
+      </div>
+      <button class="btn-clear-filters" onclick="clearFilters()">✕ Limpar</button>
+    </div>
+
+    <!-- LISTA RESTAURANTES -->
+    <div class="restaurants-grid" id="restaurants-grid">
+      <!-- gerado por JS -->
+    </div>
+
+    <!-- MODAL: ADICIONAR/EDITAR -->
+    <div class="modal-overlay hidden" id="add-modal">
+      <div class="modal-card form-modal">
+        <h2 class="modal-title" id="add-modal-title">Novo Restaurante 🍽️</h2>
+        <form id="restaurant-form" onsubmit="saveRestaurant(event)">
+          <input type="hidden" id="edit-id" />
+          <div class="form-group">
+            <label>Nome do restaurante *</label>
+            <input type="text" id="rest-name" class="form-input" required placeholder="Ex: Taberna da Avó" />
+          </div>
+          <div class="form-group">
+            <label>Tipo de comida *</label>
+            <select id="rest-type" class="form-input" required>
+              <option value="">Seleciona...</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Localização *</label>
+            <input type="text" id="rest-location" class="form-input" required placeholder="Ex: Lisboa, Baixa" />
+          </div>
+          <div class="form-group">
+            <label>Link (Google Maps, etc.) <span class="optional">opcional</span></label>
+            <input type="url" id="rest-link" class="form-input" placeholder="https://maps.google.com/..." />
+          </div>
+          <div class="form-group">
+            <label>Categoria *</label>
+            <div class="category-toggle">
+              <label class="cat-option">
+                <input type="radio" name="rest-category" value="queremos" checked />
+                <span class="cat-card">🌟 Queremos ir</span>
+              </label>
+              <label class="cat-option">
+                <input type="radio" name="rest-category" value="fomos" />
+                <span class="cat-card">✅ Já fomos</span>
+              </label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Notas <span class="optional">opcional</span></label>
+            <textarea id="rest-notes" class="form-input form-textarea" placeholder="Dicas, pratos favoritos..."></textarea>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn-modal-close" onclick="closeAddModal()">Cancelar</button>
+            <button type="submit" class="btn-confirm">Guardar ❤️</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL CONFIRMAR DELETE -->
+    <div class="modal-overlay hidden" id="delete-modal">
+      <div class="modal-card small-modal">
+        <div class="modal-emoji">🗑️</div>
+        <h2 class="modal-title">Tens a certeza?</h2>
+        <p class="modal-subtitle" id="delete-modal-name"></p>
+        <div class="modal-actions">
+          <button class="btn-modal-close" onclick="closeDeleteModal()">Não, fica!</button>
+          <button class="btn-delete-confirm" id="confirm-delete-btn">Sim, apaga</button>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- TOAST -->
+  <div class="toast hidden" id="toast">
+    <span id="toast-msg"></span>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/email.js"></script>
+</body>
+</html>
